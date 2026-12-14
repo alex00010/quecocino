@@ -1,0 +1,70 @@
+name: Casillas del PR
+
+# Va aparte para que editar la descripción (marcar las casillas) no cancele ni repita el linter y los tests.
+# Solo lee: la descripción del PR entra por variable de entorno y nunca se ejecuta ni se interpola en el script.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: casillas-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  casillas:
+    name: Casillas de la descripción
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Comprobar las casillas
+        env:
+          CUERPO: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          rutas=(recetas/ ':(exclude)recetas/buscadas.md' ':(exclude)recetas/LICENSE')
+          if git diff --quiet "$BASE"...HEAD -- "${rutas[@]}"; then
+            echo "El PR no cambia recetas: no hace falta marcar casillas."
+            exit 0
+          fi
+
+          # Líneas cambiadas en las recetas, sin las cabeceras del diff.
+          lineas=$(git diff --no-renames --no-color -U0 "$BASE"...HEAD -- "${rutas[@]}" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' || true)
+          # Las que no son la lista de quién la ha cocinado (en línea o en bloque).
+          otras=$(grep -vE '^[+-][[:space:]]*(cocinada_por|cooked_by)[[:space:]]*:' <<< "$lineas" | grep -vE '^[+-][[:space:]]+-[[:space:]]*[A-Za-z0-9_.-]+[[:space:]]*$' | grep -v '^$' || true)
+
+          cuerpo=$(tr -d '\r' <<< "$CUERPO")
+          marcada() { grep -qE "^[[:space:]]*[-*][[:space:]]+\[[xX]\][[:space:]]+\*\*$1\*\*" <<< "$cuerpo"; }
+
+          if [ -n "$lineas" ] && [ -z "$otras" ]; then
+            if marcada "Cocinada tal cual"; then
+              echo "Solo cambia cocinada_por y la casilla está marcada. Gracias por cocinarla."
+              exit 0
+            fi
+            echo "::error title=Falta una casilla::Solo cambias cocinada_por: marca en la descripción del PR la casilla «Cocinada tal cual». Al editar la descripción, esta comprobación se repite sola."
+            echo "Pega esta línea en la descripción si no está:"
+            echo "- [x] **Cocinada tal cual**: la he hecho con las cantidades y los tiempos exactos del archivo y ha salido bien."
+            exit 1
+          fi
+
+          faltan=()
+          for c in "Cocinada por mí" "Texto propio" "CC0"; do
+            marcada "$c" || faltan+=("$c")
+          done
+          if [ "${#faltan[@]}" -eq 0 ]; then
+            echo "Casillas marcadas. Gracias."
+            exit 0
+          fi
+          lista=$(printf '«%s», ' "${faltan[@]}")
+          echo "::error title=Faltan casillas::El PR cambia una receta: marca en la descripción ${lista%, }. Al editar la descripción, esta comprobación se repite sola."
+          echo "Pega estas líneas en la descripción si no están:"
+          echo "- [x] **Cocinada por mí**: la he hecho con estas cantidades exactas y mi usuario está en cocinada_por."
+          echo "- [x] **Texto propio**: escrito desde cero, sin copiar ni traducir de una web o un libro, y sin fotos ajenas."
+          echo "- [x] **CC0**: acepto que se publique en dominio público (CC0 1.0)."
+          exit 1

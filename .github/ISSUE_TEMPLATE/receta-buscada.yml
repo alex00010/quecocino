@@ -1,0 +1,30 @@
+name: Pedir una receta / Request a recipe
+description: Falta una receta (de tu tierra, de tu casa…) y te gustaría verla aquí.
+title: "Receta buscada: "
+labels: ["receta buscada"]
+body:
+  - type: input
+    id: plato
+    attributes:
+      label: Plato / Dish
+      placeholder: "Caldo gallego"
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Región y país / Region and country
+      placeholder: "Galicia, España"
+    validations:
+      required: true
+  - type: textarea
+    id: por-que
+    attributes:
+      label: Por qué hace falta / Why it is worth adding
+      description: Qué la hace especial, qué versión es la buena, de quién la aprendiste…
+  - type: checkboxes
+    id: yo
+    attributes:
+      label: ¿La cocinarías tú? / Would you cook it?
+      options:
+        - label: Sí, puedo cocinarla, pesarla y mandarla (asígnamela). / Yes, I can cook it, weigh it and send it.

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Escribir la receta directamente en su archivo
+    url: https://github.com/alex00010/quecocino/blob/main/CONTRIBUTING.md#receta-nueva
+    about: Si sabes usar GitHub, puedes crear el archivo de la receta con la plantilla y mandarla tú. Si no, usa «Mandar una receta».
+  - name: Dudas, ideas y debates de cocina
+    url: https://github.com/alex00010/quecocino/discussions
+    about: Para lo que no es un fallo ni una receta que falta (¿con cebolla o sin cebolla?).

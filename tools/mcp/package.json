@@ -1,0 +1,51 @@
+{
+  "name": "quecocino-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the ¿Qué cocino? cookbook: search recipes by ingredient, cook with what you have, scale servings, shopping lists and a recipe linter, all with exact amounts.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "recipes",
+    "recetas",
+    "cooking",
+    "meal-planning",
+    "shopping-list"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "mcpName": "io.github.alex00010/quecocino",
+  "bin": {
+    "quecocino-mcp": "dist/servidor.js"
+  },
+  "main": "dist/servidor.js",
+  "files": [
+    "dist",
+    "datos",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/datos.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "quecocino": "^0.1.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alex00010/quecocino.git",
+    "directory": "tools/mcp"
+  },
+  "homepage": "https://alex00010.github.io/quecocino/",
+  "bugs": {
+    "url": "https://github.com/alex00010/quecocino/issues"
+  }
+}

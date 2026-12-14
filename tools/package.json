@@ -1,0 +1,15 @@
+{
+  "name": "quecocino-tools",
+  "private": true,
+  "description": "Herramientas del recetario ¿Qué cocino? (linter, web, MCP).",
+  "type": "module",
+  "workspaces": ["cli", "mcp"],
+  "scripts": {
+    "build": "npm run build -w cli && npm run build -w mcp",
+    "test": "npm run build && node --no-warnings --test \"cli/test/*.test.mjs\" \"mcp/test/*.test.mjs\"",
+    "lint": "node cli/dist/bin.js lint ../recetas",
+    "site": "node cli/dist/bin.js web ../recetas --salida ../_site",
+    "fuentes": "node fuentes.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

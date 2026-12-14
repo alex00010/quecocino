@@ -1,0 +1,72 @@
+name: Recetas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linter:
+    name: Sin «al gusto»
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+      - name: Preparar el linter
+        run: |
+          npm ci --prefix tools --no-audit --no-fund
+          npm run build --prefix tools -w cli
+      - name: Comprobar todas las recetas
+        run: node tools/cli/dist/bin.js lint recetas --formato github
+      - name: Las recetas nuevas tienen que estar cocinadas
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mapfile -t nuevas < <(git diff --name-only --diff-filter=A "$BASE"...HEAD -- 'recetas/**/*.md' | grep -v '/buscadas.md$' || true)
+          if [ "${#nuevas[@]}" -gt 0 ]; then
+            echo "Recetas nuevas: ${nuevas[*]}"
+            node tools/cli/dist/bin.js lint "${nuevas[@]}" --estricto --formato github
+          else
+            echo "No hay recetas nuevas en este PR."
+          fi
+      - name: Archivos .md fuera de recetas/
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          fuera=$(git diff --name-only --diff-filter=A "$BASE"...HEAD -- '*.md' | grep -vE '^(recetas/|plantilla/|tools/|\.github/)|^[A-Z_]+(\.en)?\.md$' || true)
+          if [ -n "$fuera" ]; then
+            echo "::error title=Receta fuera de su carpeta::Las recetas van en recetas/es/ (o recetas/en/). Mueve: $fuera"
+            exit 1
+          fi
+  herramientas:
+    name: Tests de las herramientas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+      - run: npm ci --prefix tools --no-audit --no-fund
+      - run: npm test --prefix tools

@@ -1,0 +1,129 @@
+name: Mandar una receta / Send a recipe
+description: Una receta que has cocinado tú. Rellena el formulario y nosotros la pasamos al recetario.
+title: "Receta nueva: "
+labels: ["receta nueva"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de nada: la receta tiene que estar cocinada por ti, con las cantidades que vas a escribir. Si tienes báscula, pésalo; si no, apunta cómo lo mediste (2 cucharadas, 1 cebolla mediana) y nosotros lo pasamos a gramos. Apunta también los minutos de cada paso.
+
+        Solo son obligatorios el nombre, las raciones, los ingredientes y los pasos; lo demás, si lo sabes.
+
+        No hace falta que quede perfecta. La revisamos, la pasamos al formato del recetario y, si falta algo (cuántos ml son «un chorrito», a qué temperatura va el horno), te lo preguntamos aquí. GitHub te avisa por correo.
+
+        *You can fill it in English: every field is labelled in both languages.*
+  - type: input
+    id: plato
+    attributes:
+      label: Nombre del plato / Dish
+      placeholder: "Caldo gallego"
+    validations:
+      required: true
+  - type: input
+    id: origen
+    attributes:
+      label: De dónde es / Where it is from
+      description: Región y país. Si es de todas partes, el país.
+      placeholder: "Galicia, España"
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Tipo de plato / Type of dish
+      description: Elige el que mejor encaje. Si dudas, elige uno y lo revisamos.
+      options:
+        - Entrantes y tapas
+        - Ensaladas
+        - Sopas y cremas
+        - Arroces y pastas
+        - Legumbres
+        - Verduras
+        - Huevos
+        - Pescados y mariscos
+        - Carnes
+        - Panes y masas
+        - Salsas
+        - Postres y dulces
+        - Desayunos
+        - Bebidas
+        - Conservas
+  - type: dropdown
+    id: dificultad
+    attributes:
+      label: Dificultad / Difficulty
+      options:
+        - Muy fácil / Very easy
+        - Fácil / Easy
+        - Media / Medium
+        - Difícil / Hard
+        - Muy difícil / Very hard
+  - type: input
+    id: raciones
+    attributes:
+      label: Raciones / Servings
+      description: Para cuántas personas salen las cantidades que vas a escribir.
+      placeholder: "4"
+    validations:
+      required: true
+  - type: input
+    id: preparacion
+    attributes:
+      label: Preparación, en minutos / Prep, in minutes
+      description: Pelar, cortar, mezclar. Lo que haces con las manos.
+      placeholder: "20"
+  - type: input
+    id: coccion
+    attributes:
+      label: Cocción, en minutos / Cooking, in minutes
+      description: Fuego, horno u olla. 0 si no lleva.
+      placeholder: "90"
+  - type: input
+    id: reposo
+    attributes:
+      label: Reposo, en minutos / Resting, in minutes
+      description: Remojo, nevera, levado. 0 si no lleva. Un remojo de 12 horas son 720.
+      placeholder: "720"
+  - type: textarea
+    id: ingredientes
+    attributes:
+      label: Ingredientes / Ingredients
+      description: |
+        Una línea por ingrediente, con su cantidad. Mejor en gramos (g, kg), mililitros (ml, l) o unidades; si no lo pesaste, pon cómo lo mediste (2 cucharadas, 1 vaso). Nada de «al gusto». Si cuentas piezas, di de qué tamaño son.
+      placeholder: |
+        200 g de alubias blancas secas
+        2 patatas medianas (unos 400 g en total)
+        150 g de grelos
+        1 hueso de jamón
+        1500 ml de agua
+        6 g de sal
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos / Steps
+      description: Numerados. Cada paso con sus minutos y, si hay horno o aceite caliente, con sus grados (°C). Lo que se ve («hasta que dore») ayuda, pero va además de los minutos, no en lugar de ellos.
+      placeholder: |
+        1. Pon las alubias en remojo en agua fría durante 12 h.
+        2. Cuece las alubias con el hueso en los 1500 ml de agua, 60 min a fuego suave.
+        3. Añade las patatas en trozos y la sal, y cuece 20 min más.
+        4. Añade los grelos picados y cuece 10 min. Reposa 5 min antes de servir.
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas / Notes
+      description: Lo que necesitas (olla de 5 l, horno), variantes, cómo se conserva, de quién la aprendiste. Opcional.
+      placeholder: "Olla de 5 l. Al día siguiente está mejor. Se conserva 3 días en la nevera."
+  - type: checkboxes
+    id: condiciones
+    attributes:
+      label: Antes de enviarla / Before you send it
+      options:
+        - label: La he cocinado yo con estas cantidades. / I cooked it myself with these quantities.
+          required: true
+        - label: El texto es mío, escrito desde cero (no copiado ni traducido de una web o un libro). / The text is my own, written from scratch.
+          required: true
+        - label: Acepto que la receta sea de dominio público (CC0), para que cualquiera pueda copiarla y compartirla. / I agree that the recipe is public domain (CC0).
+          required: true

@@ -1,0 +1,51 @@
+name: La he cocinado / I cooked it
+description: Has hecho una receta del recetario. Cuenta cómo salió y tu nombre aparecerá en ella como persona que la ha probado.
+title: "La he cocinado: "
+labels: ["probada"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por cocinarla. Solo hacen falta la receta y cómo salió; lo demás, si lo sabes, ayuda mucho.
+        Si algo no salió bien, cuéntalo igual: así se corrigen las cantidades.
+
+        *Thanks for cooking it. Only the recipe and how it went are required. You can write in English.*
+  - type: input
+    id: receta
+    attributes:
+      label: Receta / Recipe
+      description: Si vienes desde la web, ya está puesta. Si no, escribe el nombre del plato.
+      placeholder: "Tortilla de patatas (recetas/es/tortilla-de-patatas.md)"
+    validations:
+      required: true
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: ¿Cómo salió? / How did it go?
+      options:
+        - "Tal cual, salió bien / As written, it worked"
+        - "Bien, pero cambiaría algo / Good, but I would change something"
+        - "No salió bien / It did not work"
+    validations:
+      required: true
+  - type: textarea
+    id: cambios
+    attributes:
+      label: Qué cambiarías y por qué / What would you change and why
+      description: Con números si puedes. Si todo salió bien, déjalo en blanco.
+      placeholder: "Con 750 g de patata en una sartén de 24 cm la tortilla quedó muy alta. Con 600 g queda mejor. Necesitó 4 min más de confitado."
+  - type: textarea
+    id: cocina
+    attributes:
+      label: Con qué cocinaste / Your kitchen
+      description: El fuego (gas, vitro o inducción, y a qué potencia), el tamaño de la sartén o la olla y, si usaste horno, si tiene ventilador.
+      placeholder: |
+        Inducción, potencia 6 de 9
+        Sartén de 24 cm
+        Horno con ventilador
+  - type: checkboxes
+    id: nombre
+    attributes:
+      label: Tu nombre en la receta / Your name on the recipe
+      options:
+        - label: Acepto que mi usuario aparezca en la receta como persona que la ha probado. / I agree that my username appears on the recipe as someone who has tried it.

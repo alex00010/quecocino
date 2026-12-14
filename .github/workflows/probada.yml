@@ -1,0 +1,58 @@
+name: La he cocinado
+
+# Cuando el mantenedor pone la etiqueta «aprobada» a un issue «La he cocinado» (etiqueta «probada»)
+# que dice «Tal cual, salió bien», prepara una rama que añade al autor a cocinada_por de esa receta
+# y comenta en el issue con el enlace para abrir el pull request de un clic.
+#
+# - Solo quien puede poner etiquetas (el mantenedor) lo dispara.
+# - El cuerpo del issue entra por variable de entorno y lo lee un script de node que valida el usuario
+#   y que la receta exista dentro de recetas/; nada del issue se interpola en la shell.
+# - No abre el PR él mismo: para eso habría que activar «Allow GitHub Actions to create and approve pull
+#   requests», y un PR abierto con el token de Actions no lanza la CI. Abierto a mano, sí.
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: probada-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  apuntar:
+    if: github.event.label.name == 'aprobada' && contains(github.event.issue.labels.*.name, 'probada')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Leer el formulario y añadir el nombre
+        id: apuntar
+        env:
+          CUERPO: ${{ github.event.issue.body }}
+          USUARIO: ${{ github.event.issue.user.login }}
+          USUARIO_ID: ${{ github.event.issue.user.id }}
+          NUMERO: ${{ github.event.issue.number }}
+          RAMA_BASE: ${{ github.event.repository.default_branch }}
+        run: node .github/scripts/apuntar-probada.mjs
+      - name: Subir la rama
+        if: steps.apuntar.outputs.rama != ''
+        env:
+          RAMA: ${{ steps.apuntar.outputs.rama }}
+          RUTA: ${{ steps.apuntar.outputs.ruta }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$RAMA"
+          git add -- "$RUTA"
+          git commit -F "$RUNNER_TEMP/mensaje.txt"
+          git push --force origin "$RAMA"
+      - name: Comentar en el issue
+        if: steps.apuntar.outputs.comentar == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUMERO" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comentario.md"

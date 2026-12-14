@@ -1,0 +1,9 @@
+node_modules/
+dist/
+_site/
+*.tgz
+*.log
+.DS_Store
+tools/mcp/datos/
+publicar.ps1
+.capturas/

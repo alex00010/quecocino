@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.alex00010/quecocino",
+  "description": "Recipes with exact amounts: search by ingredient, scale, shopping lists and a recipe linter.",
+  "repository": { "url": "https://github.com/alex00010/quecocino", "source": "github", "subfolder": "tools/mcp" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "quecocino-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

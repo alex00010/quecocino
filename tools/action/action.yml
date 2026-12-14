@@ -1,0 +1,40 @@
+name: "¿Qué cocino?: recetas sin «al gusto»"
+description: "Recipe linter: exact amounts (g, ml), minutes and °C, or the PR fails. Recetas en Markdown, en español o en inglés."
+author: "alex00010"
+branding:
+  icon: "check-circle"
+  color: "orange"
+inputs:
+  rutas:
+    description: "Carpetas o archivos de recetas, separados por espacios · Recipe folders or files, space-separated"
+    default: "recetas"
+  estricto:
+    description: "Exige «cocinada_por» en cada receta · Require cooked_by"
+    default: "false"
+  permisivo:
+    description: "Cucharadas y cucharaditas como aviso · Allow tbsp/tsp as warnings"
+    default: "false"
+  avisos-como-errores:
+    description: "Los avisos también hacen fallar · Fail on warnings too"
+    default: "false"
+  version:
+    description: "Versión de quecocino en npm (rango: «0.1» es la última 0.1.x; «0.1.3» fija una) · npm version or range of the linter"
+    default: "0.1"
+runs:
+  using: "composite"
+  steps:
+    - name: Comprobar recetas
+      shell: bash
+      env:
+        RUTAS: ${{ inputs.rutas }}
+        ESTRICTO: ${{ inputs.estricto }}
+        PERMISIVO: ${{ inputs.permisivo }}
+        AVISOS: ${{ inputs.avisos-como-errores }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        opciones=(--formato github)
+        [ "$ESTRICTO" = "true" ] && opciones+=(--estricto)
+        [ "$PERMISIVO" = "true" ] && opciones+=(--permisivo)
+        [ "$AVISOS" = "true" ] && opciones+=(--avisos-como-errores)
+        read -r -a rutas <<< "$RUTAS"
+        npx --yes "quecocino@${VERSION}" lint "${rutas[@]}" "${opciones[@]}"

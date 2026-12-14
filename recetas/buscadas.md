@@ -1,0 +1,30 @@
+# Recetas buscadas
+
+Lista que se muestra en la web («Añadir receta»). Si la tuya está aquí, cocínala, pésala y mándala con el formulario «Mandar una receta».
+
+- **Caldo gallego** (Galicia)
+- **Escalivada** (Cataluña)
+- **Pimientos de Padrón** con su gramo de sal gruesa (Galicia)
+- **Papas arrugadas con mojo picón** (Canarias)
+- **Bacalao al pil pil** (País Vasco)
+- **Cochinillo asado** para horno de casa (Segovia)
+- **Ensaladilla rusa** (toda España: el debate del atún)
+- **Michirones** (Murcia)
+- **Ternasco asado** (Aragón)
+- **Zarangollo** (Murcia)
+- **Huevos a la flamenca** (Andalucía)
+- **Arroz negro** (Comunidad Valenciana)
+- **Roscón de Reyes** con su masa madre pesada
+- **Pozole rojo** (México)
+- **Tamales** (México y Centroamérica)
+- **Sancocho** (Colombia, Panamá, República Dominicana)
+- **Ajiaco santafereño** (Colombia)
+- **Pabellón criollo** (Venezuela)
+- **Lomo saltado** (Perú)
+- **Causa limeña** (Perú)
+- **Pastel de choclo** (Chile)
+- **Chipá** (Paraguay, Argentina)
+- **Mofongo** (Puerto Rico)
+- **Pupusas** (El Salvador)
+- **Feijoada** (Brasil)
+- **Locro** (Argentina)

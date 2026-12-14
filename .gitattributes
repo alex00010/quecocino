@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+recetas/**/*.md linguist-detectable=true linguist-documentation=false
+plantilla/*.md linguist-detectable=true linguist-documentation=false
+tools/** linguist-vendored

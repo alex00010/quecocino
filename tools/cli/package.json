@@ -1,0 +1,55 @@
+{
+  "name": "quecocino",
+  "version": "0.1.0",
+  "description": "Recipe linter where \"to taste\" fails CI: exact grams, minutes and °C in Markdown recipes (Spanish or English). Also scales, fixes units, builds shopping lists and exports to JSON-LD and Cooklang.",
+  "keywords": [
+    "recipes",
+    "recetas",
+    "linter",
+    "cooking",
+    "cooklang",
+    "schema.org",
+    "json-ld",
+    "markdown",
+    "cli"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "quecocino": "dist/bin.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "web",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@cooklang/cooklang": "^0.23.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alex00010/quecocino.git",
+    "directory": "tools/cli"
+  },
+  "homepage": "https://alex00010.github.io/quecocino/",
+  "bugs": {
+    "url": "https://github.com/alex00010/quecocino/issues"
+  }
+}

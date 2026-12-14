@@ -1,0 +1,50 @@
+name: Publicar en npm
+
+# Se lanza al publicar una release en GitHub (etiqueta vX.Y.Z).
+# Usa «trusted publishing» de npm (OIDC, sin tokens): hay que configurarlo una vez en npmjs.com
+# para cada paquete (quecocino y quecocino-mcp) → Settings → Trusted publishing → GitHub Actions,
+# repositorio alex00010/quecocino, workflow publicar-npm.yml, entorno «npm».
+# La PRIMERA publicación de cada paquete se hace a mano (npm publish desde tools/cli y tools/mcp).
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-npm
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # OIDC para trusted publishing y provenance
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Sin caché de npm a propósito: lo que se publica no debe depender de una caché compartida con otros workflows.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing necesita npm 11.5.1 o superior.
+      - run: npm install -g npm@^11.5.1
+      - run: npm ci --prefix tools --no-audit --no-fund
+      - run: npm test --prefix tools
+      # Si la versión ya está en npm (la 0.1.0 se publica a mano), no se vuelve a intentar.
+      - name: quecocino (CLI)
+        working-directory: tools/cli
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [ "$(npm view "quecocino@$v" version 2>/dev/null)" = "$v" ]; then echo "quecocino@$v ya está en npm."; else npm publish --provenance --access public; fi
+      - name: quecocino-mcp
+        working-directory: tools/mcp
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [ "$(npm view "quecocino-mcp@$v" version 2>/dev/null)" = "$v" ]; then echo "quecocino-mcp@$v ya está en npm."; else npm publish --provenance --access public; fi
