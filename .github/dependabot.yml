@@ -7,6 +7,10 @@ updates:
     groups:
       todo:
         patterns: ["*"]
+    # Los tipos de Node siguen la versión mínima que soportamos (engines), no la última.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
