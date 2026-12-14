@@ -38,9 +38,10 @@ jobs:
           URL: ${{ steps.pages.outputs.base_url }}
           REPO: ${{ github.repository }}
         run: node tools/cli/dist/bin.js web recetas --salida _site --url "$URL" --repo "$REPO"
-      # Verificación de Google Search Console (no borrar).
+      # Verificación de Google Search Console y Bing Webmaster Tools (no borrar).
       - run: |
           echo "google-site-verification: googlea8e0637c22a22c17.html" > _site/googlea8e0637c22a22c17.html
+          printf '<?xml version="1.0"?>\n<users>\n\t<user>767C308D2DB44E532DF3CB3EDBD1CBA6</user>\n</users>\n' > _site/BingSiteAuth.xml
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
