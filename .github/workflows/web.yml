@@ -39,7 +39,8 @@ jobs:
           REPO: ${{ github.repository }}
         run: node tools/cli/dist/bin.js web recetas --salida _site --url "$URL" --repo "$REPO"
       # Verificación de Google Search Console (no borrar).
-      - run: echo "google-site-verification: googlea8e0637c22a22c17.html" > _site/googlea8e0637c22a22c17.html
+      - run: |
+          echo "google-site-verification: googlea8e0637c22a22c17.html" > _site/googlea8e0637c22a22c17.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
