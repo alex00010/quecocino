@@ -20,6 +20,8 @@
   <a href="README.md">Español</a>
 </p>
 
+<p align="center">⭐ If you liked it, a star really helps.</p>
+
 ```console
 $ npx quecocino lint recetas/en/lentils.md
 

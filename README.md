@@ -20,6 +20,8 @@
   <a href="README.en.md">English</a>
 </p>
 
+<p align="center">⭐ Si te ha gustado, una estrella ayuda mucho.</p>
+
 ```console
 $ npx quecocino lint recetas/es/lentejas.md
 

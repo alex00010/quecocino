@@ -654,7 +654,7 @@ ${p.cuerpo}
 </main>
 <div class="temporizadores" data-temporizadores aria-live="polite"></div>
 <footer class="pie">
-  <p>${tx.pie(repo)}</p>
+${repo ? `  <p><a class="boton claro" href="${repo}">${p.idioma === "en" ? "If you liked it, a star on GitHub really helps" : "Si te ha gustado, una estrella en GitHub ayuda mucho"}</a></p>\n` : ""}  <p>${tx.pie(repo)}</p>
   <p>${tx.pieNota}</p>
 </footer>
 <script type="module" src="${p.raiz}app.js?v=${versionActivos}"></script>
@@ -1001,6 +1001,7 @@ function paginaIndice(todas: Receta[], idioma: Idioma, op: OpcionesWeb): string 
     }</p>
     ${llamada}
     <p class="botones"><button type="button" class="boton" data-azar>${icono("dado")}<span>${en ? "Pick one for me" : "Elige una por mí"}</span></button> <a class="boton claro" href="${raiz}${RUTAS[idioma].aportar}">${icono("lapiz")}<span>${tx.aportar}</span></a></p>
+    ${op.repo ? `<p><a href="https://github.com/${op.repo}">${en ? "If you liked it, a star on GitHub really helps" : "Si te ha gustado, una estrella en GitHub ayuda mucho"}</a></p>` : ""}
   </div>
   ${comparacion(idioma)}
 </section>${dialogoCocinado(idioma, op, { lista: recetas })}
