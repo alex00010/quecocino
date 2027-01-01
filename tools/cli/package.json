@@ -39,9 +39,9 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@cooklang/cooklang": "^0.23.0",
+    "@cooklang/cooklang": "^0.24.3",
     "@types/node": "^24.19.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "repository": {
     "type": "git",
